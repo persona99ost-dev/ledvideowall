@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="LED 計算器 Pro">
 <link rel="apple-touch-icon" href="logo.png">
 
-<!-- 透過 Data URI 植入 Manifest，確保 PWA 特性在部署後可運作 -->
-<link rel="manifest" href='data:application/manifest+json,{"name":"LED 電視牆配置計算器 Pro (報價版)","short_name":"LED計算器","start_url":".","display":"standalone","background_color":"#0b0d12","theme_color":"#0b0d12","icons":[{"src":"logo.png","sizes":"192x192","type":"image/png"}]}'>
+<link rel="manifest" href='data:application/manifest+json,{"name":"LED 電視牆配置計算器 Pro","short_name":"LED計算器","start_url":".","display":"standalone","background_color":"#0b0d12","theme_color":"#0b0d12","icons":[{"src":"logo.png","sizes":"192x192","type":"image/png"}]}'>
 
 <style>
+/* ─── 核心變數 ─────────────────────────────────────────────── */
 :root {
   --bg: #0b0d12;
   --panel: #12151f;
@@ -31,6 +31,7 @@
   --line-green: #06c755;
 }
 
+/* ─── RESET ─────────────────────────────────────────────────── */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { 
   height: 100%; width: 100%;
@@ -39,6 +40,7 @@ html, body {
   overflow-x: hidden;
 }
 
+/* ─── HEADER ────────────────────────────────────────────────── */
 header {
   background: linear-gradient(90deg, #0f0008 0%, #0b0d12 50%, #000a18 100%);
   border-bottom: 1px solid var(--border);
@@ -71,8 +73,10 @@ header {
 .lang-btn { padding: 4px 10px; border: none; background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; }
 .lang-btn.active { background: var(--accent); color: #fff; }
 
+/* ─── LAYOUT ─────────────────────────────────────────────────── */
 .app { display: flex; height: calc(100vh - 60px); width: 100%; transition: flex-direction 0.3s ease; }
 
+/* ─── LEFT PANEL ─────────────────────────────────────────────── */
 .left-panel {
   width: 320px; flex-shrink: 0;
   background: var(--panel); border-right: 1px solid var(--border);
@@ -84,6 +88,7 @@ header {
 
 .section-title { font-size: 11px; font-weight: 700; color: #a0adc4; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; margin-top: 5px; }
 
+/* 2 欄系列切換（室內 COB、室內 GOB） */
 .series-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 20px; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 4px; border: 1px solid var(--border); }
 .series-btn { padding: 10px 2px; border: none; background: transparent; color: #8a96b0; border-radius: 7px; cursor: pointer; font-size: 11px; font-weight: 600; text-align: center; }
 .series-btn.active { background: var(--accent); color: #fff; }
@@ -97,7 +102,6 @@ header {
 .pitch-meta { font-size: 9px; color: var(--muted); }
 
 .field-group { margin-bottom: 14px; }
-.field-label { font-size: 11px; color: #a0adc4; font-weight: 600; margin-bottom: 5px; display: block; }
 .field-input { display: flex; align-items: center; background: rgba(0,0,0,0.3); border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; }
 .field-input input { flex: 1; background: transparent; border: none; outline: none; color: #fff; padding: 10px; font-size: 18px; font-weight: 700; width: 100%; }
 .field-unit { padding: 0 10px; font-size: 12px; color: var(--muted); border-left: 1px solid var(--border); }
@@ -105,16 +109,18 @@ header {
 
 .ratio-row { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 18px; }
 .ratio-btn { padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: #8a96b0; font-size: 11px; cursor: pointer; transition: 0.2s; }
+.ratio-btn:hover { border-color: var(--muted); color: #fff; }
 .ratio-btn.active { border-color: var(--accent); background: var(--accent-dim); color: #fff; }
 
 .section-title.wall-title { color: var(--blue); }
-.section-title.price-title { color: var(--green); }
 .field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
 
+/* 報價與電壓切換 */
+.section-title.price-title { color: var(--green); }
 .toggle-row { display: flex; gap: 8px; margin-bottom: 20px; }
 .toggle-btn { flex: 1; padding: 10px; border: 1.5px solid var(--border); border-radius: 10px; background: transparent; color: #8a96b0; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.toggle-btn.active-green { border-color: var(--green); color: var(--green); background: rgba(16, 185, 129, 0.1); }
 .toggle-btn.active-yellow { border-color: var(--yellow); color: var(--yellow); background: rgba(245,200,66,0.1); }
-.toggle-btn.active-green { border-color: var(--green); color: var(--green); background: rgba(52, 211, 153, 0.12); }
 
 .spec-mini { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-bottom: 15px; }
 .spec-mini td { padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.05); }
@@ -122,6 +128,7 @@ header {
 
 .info-box { background: rgba(74,158,255,0.08); border: 1px solid rgba(74,158,255,0.2); border-radius: 10px; padding: 12px; font-size: 11px; color: #a8ccf5; line-height: 1.6; }
 
+/* ─── RIGHT PANEL ────────────────────────────────────────────── */
 .right-panel { flex: 1; display: flex; flex-direction: column; background: #080a0f; position: relative; overflow: hidden; }
 .canvas-wrap { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; background: #000; overflow: hidden; }
 #mainCanvas { display: block; max-width: 100%; max-height: 100%; cursor: grab; }
@@ -129,7 +136,7 @@ header {
 .upload-btn-wrap { position: absolute; top: 15px; right: 15px; z-index: 10; display: flex; flex-direction: column; gap: 8px; }
 .upload-btn { padding: 8px 16px; border-radius: 10px; background: rgba(20,24,36,0.85); border: 1px solid rgba(255,255,255,0.15); color: #fff; font-size: 11px; cursor: pointer; backdrop-filter: blur(8px); }
 
-/* 下方結果列 7 欄完整佈局 (含初步報價) */
+/* 結果列：7 欄佈局 */
 .results-bar { 
   background: var(--panel); border-top: 1px solid var(--border); padding: 15px 20px; 
   display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; flex-shrink: 0;
@@ -143,6 +150,7 @@ header {
 .res-val.green { color: var(--green); }
 .res-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
 
+/* ─── MOBILE RWD ─────────────────────────────────────────── */
 @media (max-width: 1024px) {
   body { overflow-y: auto; }
   .app { flex-direction: column; height: auto; }
@@ -168,6 +176,7 @@ header {
   .res-item:nth-child(odd) { border-right: 1px solid var(--border); }
 }
 
+/* ─── PRINT SHEET ──────────────────────────────────────────── */
 .print-sheet { display: none; }
 @media print {
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -176,21 +185,24 @@ header {
   .ps-page { max-width: 800px; margin: 0 auto; padding: 40px; }
   .ps-header { border-bottom: 3px solid #e3001b; padding-bottom: 15px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; }
   .ps-sim-img { width: 100%; max-height: 400px; object-fit: contain; background: #000; border-radius: 8px; margin-bottom: 20px; border: 1px solid #ddd; }
-  .ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .ps-row { display: flex; justify-content: space-between; background: #f8f9fa; padding: 10px 15px; border-radius: 6px; font-size: 14px; }
+  .ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .ps-section-title { font-size: 14px; font-weight: 800; color: #333; margin: 12px 0 8px; border-left: 4px solid #e3001b; padding-left: 8px; }
+  .ps-row { display: flex; justify-content: space-between; background: #f8f9fa; padding: 8px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 6px; }
   .ps-val { font-weight: 700; color: #000; }
-  .ps-results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-  .ps-res-card { border: 1.5px solid #eee; padding: 15px; border-radius: 12px; text-align: center; }
+  .ps-results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  .ps-res-card { border: 1.5px solid #eee; padding: 12px; border-radius: 10px; text-align: center; }
   .ps-res-card.accent { border-color: #007aff; background: #f0f7ff; }
-  .ps-rv { font-size: 18px; font-weight: 900; margin-bottom: 4px; color: #000; }
-  .ps-res-card.accent .ps-rv { color: #e3001b; }
+  .ps-rv { font-size: 17px; font-weight: 900; margin-bottom: 4px; color: #000; }
+  .ps-rl { font-size: 10px; color: #666; }
+  .ps-footer { border-top: 1px solid #ddd; padding-top: 12px; font-size: 11px; color: #555; display: flex; justify-content: space-between; }
 }
 
+/* ─── MODAL ─────────────────────────────────────────────────── */
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(6px); z-index: 1000; display: none; align-items: center; justify-content: center; }
 .modal-overlay.open { display: flex; }
 .modal-content { background: #1c2231; border: 1px solid var(--border); border-radius: 16px; width: 450px; max-width: 95vw; padding: 25px; position: relative; }
 .modal-close { position: absolute; top: 15px; right: 15px; background: none; border: none; color: #888; font-size: 20px; cursor: pointer; }
-.form-input { width: 100%; background: #000; border: 1px solid var(--border); border-radius: 8px; color: #fff; padding: 12px; margin-bottom: 12px; outline: none; }
+.form-input { width: 100%; background: #000; border: 1px solid var(--border); border-radius: 8px; color: #fff; padding: 12px; outline: none; margin-bottom: 10px; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -210,9 +222,9 @@ header {
       <button class="lang-btn active" onclick="changeLang('zh', this)">中</button>
       <button class="lang-btn" onclick="changeLang('en', this)">EN</button>
     </div>
-    <button class="hdr-btn btn-line" onclick="window.open('https://line.me/R/ti/p/@touchpersona', '_blank')"><span>LINE 洽詢</span></button>
-    <button class="hdr-btn btn-pdf" id="btnExport" onclick="exportPDF()"><span>匯出規格</span></button>
-    <button class="hdr-btn btn-primary" id="btnContact" onclick="openContact()"><span>聯繫我們</span></button>
+    <button class="hdr-btn btn-line" onclick="window.open('https://line.me/R/ti/p/@touchpersona', '_blank')"><span data-zh="LINE 洽詢" data-en="LINE Chat">LINE 洽詢</span></button>
+    <button class="hdr-btn btn-pdf" id="btnExport" onclick="exportPDF()"><span data-zh="匯出規格" data-en="Export PDF">匯出規格</span></button>
+    <button class="hdr-btn btn-primary" id="btnContact" onclick="openContact()"><span data-zh="聯繫我們" data-en="Contact Us">聯繫我們</span></button>
   </div>
 </header>
 
@@ -234,7 +246,7 @@ header {
       </div>
       <div class="field-group">
         <div class="field-input"><input type="number" id="inH" value="2.14" step="0.1" oninput="handleInput('H')"><div class="field-unit">H m</div></div>
-        <span class="field-tip">※ 實際尺寸會依據 LED 模組整數倍（320x160mm）自動配置最接近數值。</span>
+        <span class="field-tip" data-zh="※ 實際尺寸會依據 LED 模組整數倍（320x160mm）自動配置最接近數值。" data-en="※ Actual size snaps to nearest LED module multiple (320x160mm).">※ 實際尺寸會依據 LED 模組整數倍（320x160mm）自動配置最接近數值。</span>
       </div>
       <div class="ratio-row">
         <button class="ratio-btn" onclick="applyRatio(16/9, this)">16:9</button>
@@ -250,11 +262,10 @@ header {
         <div class="field-input"><input type="number" id="wallH" value="3.5" oninput="update()"><div class="field-unit">H</div></div>
       </div>
 
-      <!-- 報價體系選擇 -->
       <div class="section-title price-title" data-zh="報價體系 (未稅)" data-en="Pricing System">報價體系 (未稅)</div>
       <div class="toggle-row">
-        <button class="toggle-btn active-green" id="price-dealer" onclick="setPriceType('dealer', this)">經銷價</button>
-        <button class="toggle-btn" id="price-direct" onclick="setPriceType('direct', this)">直銷價</button>
+        <button class="toggle-btn active-green" id="price-dealer" onclick="setPriceType('dealer', this)" data-zh="經銷價" data-en="Dealer">經銷價</button>
+        <button class="toggle-btn" id="price-direct" onclick="setPriceType('direct', this)" data-zh="直銷價" data-en="Direct">直銷價</button>
       </div>
 
       <div class="section-title" data-zh="供電電壓" data-en="Power Supply">供電電壓</div>
@@ -287,15 +298,14 @@ header {
       </div>
     </div>
 
-    <!-- 7 欄結果列（含初步報價） -->
     <div class="results-bar">
-      <div class="res-item"><span class="res-val" id="res-modules">-</span><span class="res-lbl">模組配置</span></div>
-      <div class="res-item"><span class="res-val red" id="res-total">-</span><span class="res-lbl">總片數</span></div>
-      <div class="res-item"><span class="res-val" id="res-resolution">-</span><span class="res-lbl">解析度</span></div>
-      <div class="res-item"><span class="res-val blue" id="res-size">-</span><span class="res-lbl">實際尺寸</span></div>
-      <div class="res-item"><span class="res-val yellow" id="res-diag">-</span><span class="res-lbl">對角線</span></div>
-      <div class="res-item"><span class="res-val green" id="res-price">-</span><span class="res-lbl">初步報價</span></div>
-      <div class="res-item" style="background:rgba(74,158,255,0.08); border-radius:8px; padding:5px 0"><span class="res-val blue" id="res-cables">-</span><span class="res-lbl">施工路數</span></div>
+      <div class="res-item"><span class="res-val" id="res-modules">-</span><span class="res-lbl" data-zh="模組配置" data-en="Modules">模組配置</span></div>
+      <div class="res-item"><span class="res-val red" id="res-total">-</span><span class="res-lbl" data-zh="總片數" data-en="Total Pcs">總片數</span></div>
+      <div class="res-item"><span class="res-val" id="res-resolution">-</span><span class="res-lbl" data-zh="解析度" data-en="Resolution">解析度</span></div>
+      <div class="res-item"><span class="res-val blue" id="res-size">-</span><span class="res-lbl" data-zh="實際尺寸" data-en="Actual Size">實際尺寸</span></div>
+      <div class="res-item"><span class="res-val yellow" id="res-diag">-</span><span class="res-lbl" data-zh="對角線" data-en="Diagonal">對角線</span></div>
+      <div class="res-item"><span class="res-val green" id="res-price">-</span><span class="res-lbl" data-zh="初步報價" data-en="Est. Price">初步報價</span></div>
+      <div class="res-item" style="background:rgba(74,158,255,0.08); border-radius:8px; padding:5px 0"><span class="res-val blue" id="res-cables">-</span><span class="res-lbl" data-zh="施工路數" data-en="Cables">施工路數</span></div>
     </div>
   </section>
 </main>
@@ -312,20 +322,24 @@ header {
         <p id="ps-date">報告日期：-</p>
       </div>
     </div>
-    <div class="ps-section"><div class="ps-section-title">現場環境合成示意圖</div><img id="ps-sim-img" class="ps-sim-img" src=""></div>
+    <div class="ps-section">
+      <div class="ps-section-title">現場環境合成示意圖</div>
+      <img id="ps-sim-img" class="ps-sim-img" src="">
+    </div>
     <div class="ps-grid">
       <div class="ps-col">
         <div class="ps-section-title">基礎參數</div>
         <div class="ps-row"><span>產品系列</span><span class="ps-val" id="ps-series-print">-</span></div>
         <div class="ps-row"><span>像素間距</span><span class="ps-val" id="ps-pitch-print">-</span></div>
         <div class="ps-row"><span>模組尺寸</span><span class="ps-val">320 × 160 mm</span></div>
+        <div class="ps-row"><span>牆壁尺寸</span><span class="ps-val"><span id="ps-wallw-print">-</span> × <span id="ps-wallh-print">-</span></span></div>
       </div>
       <div class="ps-col">
         <div class="ps-section-title">工程與供電預留</div>
         <div class="ps-row"><span>螢幕總像素</span><span class="ps-val" id="ps-totalpix-print">-</span></div>
+        <div class="ps-row"><span>建議控制盒</span><span class="ps-val" id="ps-ctrl-print">-</span></div>
         <div class="ps-row"><span>最大功耗預估</span><span class="ps-val" id="ps-power-print">-</span></div>
-        <div class="ps-row"><span>最大電流需求</span><span class="ps-val" id="ps-amp-print">-</span></div>
-        <div class="ps-row"><span>建議施工路數</span><span class="ps-val" id="ps-cables-print">-</span></div>
+        <div class="ps-row"><span>最大電流需求</span><span class="ps-val"><span id="ps-amp-print">-</span> (<span id="ps-volt-print">-</span>)</span></div>
       </div>
     </div>
     <div class="ps-section-title">配置計算結果</div>
@@ -336,9 +350,11 @@ header {
       <div class="ps-res-card"><div class="ps-rv" id="ps-res-size">-</div><div class="ps-rl">實際尺寸</div></div>
       <div class="ps-res-card"><div class="ps-rv" id="ps-res-diag">-</div><div class="ps-rl">對角線</div></div>
       <div class="ps-res-card accent" style="background:#f0fff4"><div class="ps-rv" id="ps-res-price" style="color:#10b981">-</div><div class="ps-rl">初步報價預估</div></div>
+      <div class="ps-res-card"><div class="ps-rv" id="ps-res-cables" style="color:#007aff">-</div><div class="ps-rl">建議網路線數</div></div>
     </div>
     <div class="ps-footer">
       <div>盛源精密工業股份有限公司 PERSONA<br>☎ 02-2290-0882 | 💬 LINE：@touchpersona</div>
+      <div style="text-align: right;">※ 本報表僅供初步規劃參考，實際報價與規格請以正式合約為準。</div>
     </div>
   </div>
 </div>
@@ -349,28 +365,29 @@ header {
     <div style="font-size:18px; font-weight:800; margin-bottom:15px">✉ 聯繫盛源 PERSONA</div>
     <input type="text" class="form-input" id="c-name" placeholder="姓名 *">
     <input type="tel" class="form-input" id="c-tel" placeholder="電話 *">
-    <textarea class="form-input" id="c-msg" placeholder="需求詳情..." style="height:100px; width:100%; background:#000; border:1px solid var(--border); border-radius:8px; color:#fff; padding:12px; outline:none;"></textarea>
-    <button class="hdr-btn btn-primary" style="width:100%; justify-content:center; margin-top:10px" onclick="alert('專員將盡快聯繫您！')">提交諮詢</button>
+    <textarea class="form-input" id="c-msg" placeholder="需求詳情..." style="height:100px;"></textarea>
+    <div id="contactSuccessMsg" style="display:none; color:var(--green); font-size:12px; font-weight:700; margin-bottom:10px; text-align:center;">✓ 需求已收到，專員將盡快與您聯繫！</div>
+    <button class="hdr-btn btn-primary" style="width:100%; justify-content:center; margin-top:10px" onclick="submitContact()">提交諮詢</button>
   </div>
 </div>
 
 <script>
-// ── 數據庫 (僅保留庫存 4 款規格：COB 1.53/1.86、GOB 1.86/2.0，高標價格各+200元) ──
+// ── 現貨庫存報價資料庫（4 款庫存規格，高標皆已 +200 元） ──
 const DB = {
   indoor_cob: {
     name: { zh: '室內 COB', en: 'Indoor COB' }, modW: 320, modH: 160, max: 370,
-    info: { zh: '💡 COB 技術：表面平整，防塵防潮，適合近距離觀看。', en: '💡 COB Tech.' },
+    info: { zh: '💡 COB 技術：表面平整，防塵防潮，適合近距離觀看。', en: '💡 COB Tech: Flat surface, dust/moisture proof, ideal for close viewing.' },
     models: [
       { name: 'P1.53', pitch: 1.53, mW: 208, mH: 104, price: { dealer: [2600, 3000], direct: [3500, 3800] } },
-      { name: 'P1.86', pitch: 1.86, mW: 172, mH: 86, price: { dealer: [2200, 2500], direct: [2800, 3200] } }
+      { name: 'P1.86', pitch: 1.86, mW: 172, mH: 86,  price: { dealer: [2200, 2500], direct: [2800, 3200] } }
     ]
   },
   indoor_gob: {
     name: { zh: '室內 GOB', en: 'Indoor GOB' }, modW: 320, modH: 160, max: 439,
-    info: { zh: '💡 GOB 技術：針對表面增加保護塗層，提升防撞能力。', en: '💡 GOB Tech.' },
+    info: { zh: '💡 GOB 技術：針對表面增加保護塗層，提升防撞能力。', en: '💡 GOB Tech: Protective surface coating for impact resistance.' },
     models: [
       { name: 'P1.86', pitch: 1.86, mW: 172, mH: 86, price: { dealer: [1800, 2100], direct: [2400, 2800] } },
-      { name: 'P2.0',   pitch: 2.0,  mW: 160, mH: 80, price: { dealer: [1600, 1900], direct: [2000, 2300] } }
+      { name: 'P2.0',  pitch: 2.0,  mW: 160, mH: 80, price: { dealer: [1600, 1900], direct: [2000, 2300] } }
     ]
   }
 };
@@ -383,19 +400,22 @@ let state = {
 const canvas = document.getElementById('mainCanvas'), ctx = canvas.getContext('2d');
 let lastCalc = {};
 
-const screenDef = new Image(); screenDef.crossOrigin = "anonymous"; 
+const screenDef = new Image();
+screenDef.crossOrigin = "anonymous"; 
 screenDef.src = "https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?q=80&w=1280&auto=format&fit=crop";
 screenDef.onload = () => update();
 
 window.onload = () => {
-  init(); window.onresize = init;
+  init();
+  window.onresize = init;
   selectSeries('indoor_cob', document.querySelector('.series-btn'));
-  const pImg = new Image(); pImg.src = "LED計算人物圖.png";
+  const pImg = new Image();
+  pImg.src = "LED計算人物圖.png";
   pImg.onload = () => { state.personImg = pImg; state.isPersonLoaded = true; update(); };
   
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(err => {});
+      navigator.serviceWorker.register('sw.js').catch(() => {});
     });
   }
 };
@@ -403,21 +423,33 @@ window.onload = () => {
 function init() {
   const wrap = document.getElementById('cvsWrap');
   if(!wrap) return;
-  canvas.width = wrap.clientWidth; canvas.height = wrap.clientHeight;
+  canvas.width = wrap.clientWidth;
+  canvas.height = wrap.clientHeight;
   update();
 }
 
-function updateText(id, text) { const el = document.getElementById(id); if(el) el.innerText = text; }
+function updateText(id, text) {
+  const el = document.getElementById(id);
+  if(el) el.innerText = text;
+}
 
 function selectSeries(key, btn) {
-  state.series = key; state.modelIdx = 0;
+  state.series = key;
+  state.modelIdx = 0;
   document.querySelectorAll('.series-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  const grid = document.getElementById('pitchGrid'); grid.innerHTML = '';
+  const grid = document.getElementById('pitchGrid');
+  grid.innerHTML = '';
   DB[key].models.forEach((m, i) => {
-    const card = document.createElement('div'); card.className = `pitch-card ${i===0?'active':''}`;
+    const card = document.createElement('div');
+    card.className = `pitch-card ${i===0?'active':''}`;
     card.innerHTML = `<div class="pitch-name">${m.name}</div><div class="pitch-meta">${m.pitch}mm</div>`;
-    card.onclick = () => { document.querySelectorAll('.pitch-card').forEach(c => c.classList.remove('active')); card.classList.add('active'); state.modelIdx = i; update(); };
+    card.onclick = () => {
+      document.querySelectorAll('.pitch-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      state.modelIdx = i;
+      update();
+    };
     grid.appendChild(card);
   });
   update();
@@ -430,7 +462,12 @@ function setPriceType(type, btn) {
   update();
 }
 
-function setVolt(v, btn) { state.volt = v; document.querySelectorAll('#volt-110, #volt-220').forEach(b => b.classList.remove('active-yellow')); btn.classList.add('active-yellow'); update(); }
+function setVolt(v, btn) {
+  state.volt = v;
+  document.querySelectorAll('#volt-110, #volt-220').forEach(b => b.classList.remove('active-yellow'));
+  btn.classList.add('active-yellow');
+  update();
+}
 
 function handleInput(source) {
   const inW = document.getElementById('inW');
@@ -446,8 +483,9 @@ function handleInput(source) {
 function applyRatio(r, btn) {
   const isAlreadyActive = btn.classList.contains('active');
   document.querySelectorAll('.ratio-btn').forEach(b => b.classList.remove('active'));
-  if (isAlreadyActive) state.currentRatio = 0;
-  else {
+  if (isAlreadyActive) {
+    state.currentRatio = 0;
+  } else {
     state.currentRatio = r;
     btn.classList.add('active');
     handleInput('W');
@@ -457,32 +495,45 @@ function applyRatio(r, btn) {
 function update() {
   const s = DB[state.series], m = s.models[state.modelIdx];
   if(!m) return;
-  const reqW = parseFloat(document.getElementById('inW').value) || 3, reqH = parseFloat(document.getElementById('inH').value) || 2;
-  const nW = Math.max(1, Math.round(reqW * 1000 / s.modW)), nH = Math.max(1, Math.round(reqH * 1000 / s.modH));
+  const reqW = parseFloat(document.getElementById('inW').value) || 3;
+  const reqH = parseFloat(document.getElementById('inH').value) || 2;
+  const nW = Math.max(1, Math.round(reqW * 1000 / s.modW));
+  const nH = Math.max(1, Math.round(reqH * 1000 / s.modH));
   const totalMods = nW * nH;
-  const actW = nW * s.modW / 1000, actH = nH * s.modH / 1000;
-  const resW = nW * m.mW, resH = nH * m.mH;
+  const actW = nW * s.modW / 1000;
+  const actH = nH * s.modH / 1000;
+  const resW = nW * m.mW;
+  const resH = nH * m.mH;
   const totalPixels = resW * resH;
 
+  // 1.2 倍施工線數計算
   const theoryCables = Math.ceil(totalPixels / 650000);
   const practicalCables = Math.ceil(theoryCables * 1.2);
   const ports = [4, 6, 8, 16];
   const matchedPort = ports.find(p => p >= practicalCables);
 
-  // 統一顯示實際建議控制盒規格，不再顯示「請再向採購確認」
-  const recommendedCtrl = matchedPort 
-    ? (matchedPort > 10 ? `需 ${practicalCables} 埠 (建議${matchedPort}埠控制盒)` : `${matchedPort} 埠控制盒`)
-    : `需 ${practicalCables} 埠 (需多台控制盒)`;
+  // 控制盒建議顯示（全部開放顯示實際需求埠數）
+  let recommendedCtrl = '';
+  if (practicalCables > 8) {
+    recommendedCtrl = matchedPort
+      ? `需 ${practicalCables} 埠 (建議${matchedPort}埠控制盒)`
+      : `需 ${practicalCables} 埠 (建議多台串接)`;
+  } else {
+    recommendedCtrl = `${matchedPort || practicalCables} 埠控制盒`;
+  }
 
+  // 電力與功耗計算
   const totalPower_W = Math.round(actW * actH * s.max);
   const amp = (totalPower_W / state.volt).toFixed(1);
 
-  // 報價計算邏輯：依副總指示，全面開放顯示單價與總價，不再遮蔽
+  // 報價計算（全部開放顯示）
   let priceStr = "專案洽詢", unitPrice = "N/A";
-  if (m.price && m.price[state.priceType]) {
-    const r = m.price[state.priceType];
+  const r = m.price[state.priceType];
+  if (r) {
+    priceStr = r[0] === r[1]
+      ? `${(totalMods * r[0] / 10000).toFixed(1)}萬`
+      : `${(totalMods * r[0] / 10000).toFixed(1)}~${(totalMods * r[1] / 10000).toFixed(1)}萬`;
     unitPrice = r[0] === r[1] ? `${r[0]}元` : `${r[0]}~${r[1]}元`;
-    priceStr = r[0] === r[1] ? `${(totalMods * r[0] / 10000).toFixed(1)}萬` : `${(totalMods * r[0] / 10000).toFixed(1)}~${(totalMods * r[1] / 10000).toFixed(1)}萬`;
   }
 
   updateText('res-modules', `${nW}×${nH}`);
@@ -493,7 +544,6 @@ function update() {
   updateText('res-price', priceStr);
   updateText('res-cables', `${practicalCables} 條`);
 
-  updateText('sp-modSize', `${s.modW}×${s.modH}mm`);
   updateText('sp-totalPixels', `${totalPixels.toLocaleString()} 點`);
   updateText('sp-unitPrice', unitPrice);
   updateText('sp-power', `${totalPower_W.toLocaleString()} W`);
@@ -502,49 +552,98 @@ function update() {
   updateText('sp-ctrl', recommendedCtrl);
   updateText('infoBox', s.info[state.lang]);
 
-  const wallW = parseFloat(document.getElementById('wallW').value)||6, wallH = parseFloat(document.getElementById('wallH').value)||3.5;
-  lastCalc = { s, m, nW, nH, totalMods, actW, actH, resW, resH, totalPixels, cables: practicalCables, recommendedCtrl, wallW, wallH, volt: state.volt, totalPower_W, amp, priceStr, unitPrice };
-  draw(actW, actH, wallW, wallH, nW, nH);
+  const wallW = parseFloat(document.getElementById('wallW').value) || 6;
+  const wallH = parseFloat(document.getElementById('wallH').value) || 3.5;
+  lastCalc = { s, m, nW, nH, totalMods, actW, actH, resW, resH, totalPixels, cables: practicalCables, recommendedCtrl, wallW, wallH, volt: state.volt, priceStr, unitPrice, totalPower_W, amp };
+  draw(actW, actH, wallW, wallH);
 }
 
-function draw(actW, actH, wallW, wallH, nW, nH) {
-  const W = canvas.width, H = canvas.height; ctx.clearRect(0,0,W,H);
-  ctx.fillStyle = '#0a0d14'; ctx.fillRect(0,0,W,H);
+function draw(actW, actH, wallW, wallH) {
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#0a0d14';
+  ctx.fillRect(0, 0, W, H);
   const margin = 80;
   const scale = Math.min(Math.max(1, W - margin * 2) / Math.max(0.1, wallW), Math.max(1, H - margin * 2) / Math.max(0.1, wallH));
   if (scale <= 0) return;
-  const dw = wallW * scale, dh = wallH * scale, ox = (W-dw)/2, oy = (H-dh)/2;
-  ctx.fillStyle = '#1a1d26'; ctx.fillRect(ox, oy, dw, dh);
+  const dw = wallW * scale, dh = wallH * scale, ox = (W - dw) / 2, oy = (H - dh) / 2;
+  ctx.fillStyle = '#1a1d26';
+  ctx.fillRect(ox, oy, dw, dh);
   if (state.bgImg) ctx.drawImage(state.bgImg, ox, oy, dw, dh);
-  const sw = actW * scale, sh = actH * scale, sx = ox+(dw-sw)/2, sy = oy+(dh-sh)/2;
-  ctx.save(); ctx.beginPath(); ctx.rect(sx, sy, sw, sh); ctx.clip();
+  const sw = actW * scale, sh = actH * scale, sx = ox + (dw - sw) / 2, sy = oy + (dh - sh) / 2;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(sx, sy, sw, sh);
+  ctx.clip();
   const activeImg = state.screenImg || screenDef;
   if (activeImg.complete) {
-    const iAR = activeImg.width / activeImg.height, sAR = sw/sh;
-    let iw, ih; if(iAR > sAR){ih=sh; iw=ih*iAR;} else {iw=sw; ih=iw/iAR;}
-    ctx.drawImage(activeImg, sx+(sw-iw)/2, sy+(sh-ih)/2, iw, ih);
+    const iAR = activeImg.width / activeImg.height, sAR = sw / sh;
+    let iw, ih;
+    if (iAR > sAR) { ih = sh; iw = ih * iAR; } else { iw = sw; ih = iw / iAR; }
+    ctx.drawImage(activeImg, sx + (sw - iw) / 2, sy + (sh - ih) / 2, iw, ih);
   }
   ctx.restore();
-  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.strokeRect(sx, sy, sw, sh);
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(sx, sy, sw, sh);
   const ph = 1.78 * scale, px = sx - (W < 600 ? 40 : 80), py = oy + dh;
   if (state.isPersonLoaded && state.personImg) {
-    const pw = ph * (state.personImg.width/state.personImg.height);
-    ctx.drawImage(state.personImg, px - pw/2, py - ph, pw, ph);
+    const pw = ph * (state.personImg.width / state.personImg.height);
+    ctx.drawImage(state.personImg, px - pw / 2, py - ph, pw, ph);
   }
-  ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = '10px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText("178cm / 5'10\"", px, py + 15);
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.font = '10px Segoe UI';
+  ctx.textAlign = 'center';
+  ctx.fillText("178cm / 5'10\"", px, py + 15);
 }
 
-function changeLang(l, btn) { state.lang = l; document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); update(); }
-function loadPhoto(input, type) { if (input.files && input.files[0]) { const r = new FileReader(); r.onload = (e) => { const img = new Image(); img.onload = () => { if (type === 'bg') state.bgImg = img; else state.screenImg = img; update(); }; img.src = e.target.result; }; r.readAsDataURL(input.files[0]); } }
-function openContact() { document.getElementById('contactModal').classList.add('open'); }
-function closeContact() { document.getElementById('contactModal').classList.remove('open'); }
+function changeLang(l, btn) {
+  state.lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('[data-zh]').forEach(el => {
+    const txt = el.getAttribute(l === 'zh' ? 'data-zh' : 'data-en');
+    if (txt) el.innerText = txt;
+  });
+  update();
+}
+
+function loadPhoto(input, type) {
+  if (input.files && input.files[0]) {
+    const r = new FileReader();
+    r.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        if (type === 'bg') state.bgImg = img; else state.screenImg = img;
+        update();
+      };
+      img.src = e.target.result;
+    };
+    r.readAsDataURL(input.files[0]);
+  }
+}
+
+function openContact() {
+  document.getElementById('contactSuccessMsg').style.display = 'none';
+  document.getElementById('contactModal').classList.add('open');
+}
+
+function closeContact() {
+  document.getElementById('contactModal').classList.remove('open');
+}
+
+function submitContact() {
+  const msgEl = document.getElementById('contactSuccessMsg');
+  if (msgEl) msgEl.style.display = 'block';
+  setTimeout(() => closeContact(), 1500);
+}
 
 function exportPDF() {
-  const d = lastCalc; if(!d.s) return;
+  const d = lastCalc;
+  if(!d.s) return;
   updateText('ps-date', `報告日期：${new Date().toLocaleDateString()}`);
   updateText('ps-series-print', d.s.name.zh);
   updateText('ps-pitch-print', `${d.m.pitch} mm`);
-  updateText('ps-modsize-print', `320 × 160 mm`);
   updateText('ps-totalpix-print', `${d.totalPixels.toLocaleString()} px`);
   updateText('ps-power-print', `${d.totalPower_W.toLocaleString()} W`);
   updateText('ps-amp-print', `${d.amp} A`);
@@ -556,9 +655,14 @@ function exportPDF() {
   updateText('ps-res-mods', `${d.nW} × ${d.nH}`);
   updateText('ps-res-total', `${d.totalMods} 片`);
   updateText('ps-res-res', `${d.resW.toLocaleString()} × ${d.resH.toLocaleString()} px`);
-  updateText('ps-res-size', `${d.actW.toFixed(2)} × ${actH.toFixed(2)} m`);
+  updateText('ps-res-size', `${d.actW.toFixed(2)} × ${d.actH.toFixed(2)} m`);
+  updateText('ps-res-diag', `${(Math.sqrt(d.actW**2 + d.actH**2)/0.0254).toFixed(0)}"`);
   updateText('ps-res-price', d.priceStr);
-  document.getElementById('ps-sim-img').src = canvas.toDataURL('image/png');
+  try {
+    document.getElementById('ps-sim-img').src = canvas.toDataURL('image/png');
+  } catch (e) {
+    console.warn('Canvas export skipped due to CORS:', e);
+  }
   window.print();
 }
 </script>
