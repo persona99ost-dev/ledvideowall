@@ -366,8 +366,8 @@ header {
     <input type="text" class="form-input" id="c-name" placeholder="姓名 *" data-ph-zh="姓名 *" data-ph-en="Name *">
     <input type="tel" class="form-input" id="c-tel" placeholder="電話 *" data-ph-zh="電話 *" data-ph-en="Phone *">
     <textarea class="form-input" id="c-msg" placeholder="需求詳情..." data-ph-zh="需求詳情..." data-ph-en="Your requirements..." style="height:100px;"></textarea>
-    <div id="contactSuccessMsg" style="display:none; color:var(--green); font-size:12px; font-weight:700; margin-bottom:10px; text-align:center;" data-zh="✓ 需求已收到，專員將盡快與您聯繫！" data-en="✓ Request received. We will contact you soon!">✓ 需求已收到，專員將盡快與您聯繫！</div>
-    <button class="hdr-btn btn-primary" style="width:100%; justify-content:center; margin-top:10px" onclick="submitContact()" data-zh="提交諮詢" data-en="Submit">提交諮詢</button>
+    <div id="contactSuccessMsg" style="display:none; color:var(--green); font-size:12px; font-weight:700; margin-bottom:10px; text-align:center;"></div>
+    <button class="hdr-btn btn-primary" style="width:100%; justify-content:center; margin-top:10px" onclick="submitContact()" data-zh="用 LINE 送出" data-en="Send via LINE">用 LINE 送出</button>
   </div>
 </div>
 
@@ -648,10 +648,55 @@ function closeContact() {
   document.getElementById('contactModal').classList.remove('open');
 }
 
+function showContactMsg(zh, en, color) {
+  const el = document.getElementById('contactSuccessMsg');
+  el.setAttribute('data-zh', zh);
+  el.setAttribute('data-en', en);
+  el.style.color = color;
+  el.style.display = 'block';
+  el.innerText = T(zh, en);
+}
+
+function copyText(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed; top:0; left:0; opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+  return ok;
+}
+
+// 手機：開啟 LINE 聊天並帶入內容；電腦：LINE 不支援帶入文字，改為複製內容後開啟 LINE 頁面
 function submitContact() {
-  const msgEl = document.getElementById('contactSuccessMsg');
-  if (msgEl) msgEl.style.display = 'block';
-  setTimeout(() => closeContact(), 1500);
+  const val = id => document.getElementById(id).value.trim();
+  const name = val('c-name'), tel = val('c-tel'), msg = val('c-msg');
+  if (!name || !tel) {
+    showContactMsg('請填寫姓名和電話', 'Please enter your name and phone number', 'var(--yellow)');
+    return;
+  }
+  const text = [
+    T('【LED 電視牆諮詢】', '[LED Video Wall Inquiry]'),
+    T('姓名：', 'Name: ') + name,
+    T('電話：', 'Phone: ') + tel,
+    msg ? T('需求：', 'Requirements: ') + msg : ''
+  ].filter(Boolean).join('\n');
+
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (isMobile) {
+    showContactMsg('正在開啟 LINE，請在聊天室按下傳送', 'Opening LINE. Please tap Send in the chat.', 'var(--green)');
+    window.location.href = 'https://line.me/R/oaMessage/%40touchpersona/?' + encodeURIComponent(text);
+    return;
+  }
+  if (copyText(text)) {
+    showContactMsg('✓ 內容已複製，請在 LINE 加入 @touchpersona 後貼上並傳送', '✓ Copied. Add @touchpersona on LINE, then paste and send.', 'var(--green)');
+  } else {
+    showContactMsg('請在 LINE 加入 @touchpersona，並傳送您的需求', 'Please add @touchpersona on LINE and send us your request.', 'var(--yellow)');
+  }
+  window.open('https://line.me/R/ti/p/%40touchpersona', '_blank');
 }
 
 function exportPDF() {
@@ -663,7 +708,7 @@ function exportPDF() {
   updateText('ps-totalpix-print', `${d.totalPixels.toLocaleString()} px`);
   updateText('ps-power-print', `${d.totalPower_W.toLocaleString()} W`);
   updateText('ps-amp-print', `${d.amp} A`);
-  updateText('ps-cables-print', cableText(d.cables));
+  updateText('ps-res-cables', cableText(d.cables));
   updateText('ps-ctrl-print', d.recommendedCtrl);
   updateText('ps-volt-print', `${d.volt} V`);
   updateText('ps-wallw-print', `${d.wallW} m`);
