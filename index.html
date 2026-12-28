@@ -233,8 +233,8 @@ header {
     <div class="left-scroll">
       <div class="section-title" data-zh="產品系列" data-en="Series">產品系列</div>
       <div class="series-tabs">
-        <button class="series-btn active" data-series="indoor_cob" onclick="selectSeries('indoor_cob', this)"><span class="dot" style="background:#007aff"></span>室內 COB</button>
-        <button class="series-btn" data-series="indoor_gob" onclick="selectSeries('indoor_gob', this)"><span class="dot" style="background:#32d74b"></span>室內 GOB</button>
+        <button class="series-btn active" data-series="indoor_cob" onclick="selectSeries('indoor_cob', this)"><span class="dot" style="background:#007aff"></span><span data-zh="室內 COB" data-en="Indoor COB">室內 COB</span></button>
+        <button class="series-btn" data-series="indoor_gob" onclick="selectSeries('indoor_gob', this)"><span class="dot" style="background:#32d74b"></span><span data-zh="室內 GOB" data-en="Indoor GOB">室內 GOB</span></button>
       </div>
 
       <div class="section-title" data-zh="像素間距 選擇" data-en="Pixel Pitch Selection">像素間距 選擇</div>
@@ -291,9 +291,9 @@ header {
     <div class="canvas-wrap" id="cvsWrap">
       <canvas id="mainCanvas"></canvas>
       <div class="upload-btn-wrap">
-        <button class="upload-btn" onclick="document.getElementById('fileInBg').click()">🏠 背景</button>
+        <button class="upload-btn" onclick="document.getElementById('fileInBg').click()" data-zh="🏠 背景" data-en="🏠 Background">🏠 背景</button>
         <input type="file" id="fileInBg" hidden accept="image/*" onchange="loadPhoto(this, 'bg')">
-        <button class="upload-btn" style="border-color:var(--accent)" onclick="document.getElementById('fileInScreen').click()">📺 內容</button>
+        <button class="upload-btn" style="border-color:var(--accent)" onclick="document.getElementById('fileInScreen').click()" data-zh="📺 內容" data-en="📺 Content">📺 內容</button>
         <input type="file" id="fileInScreen" hidden accept="image/*" onchange="loadPhoto(this, 'screen')">
       </div>
     </div>
@@ -315,46 +315,46 @@ header {
     <div class="ps-header">
       <div class="ps-logo-area">
         <div style="font-size: 24px; font-weight: 900; color: #e3001b;">盛源 <em>PERSONA</em></div>
-        <div style="font-size: 10px; color: #666;">LED 電視牆專業配置提案</div>
+        <div style="font-size: 10px; color: #666;" data-zh="LED 電視牆專業配置提案" data-en="LED Video Wall Configuration Proposal">LED 電視牆專業配置提案</div>
       </div>
       <div class="ps-title-area" style="text-align: right;">
-        <h2>產品規格配置報表</h2>
+        <h2 data-zh="產品規格配置報表" data-en="Product Specification Report">產品規格配置報表</h2>
         <p id="ps-date">報告日期：-</p>
       </div>
     </div>
     <div class="ps-section">
-      <div class="ps-section-title">現場環境合成示意圖</div>
+      <div class="ps-section-title" data-zh="現場環境合成示意圖" data-en="On-Site Simulation">現場環境合成示意圖</div>
       <img id="ps-sim-img" class="ps-sim-img" src="">
     </div>
     <div class="ps-grid">
       <div class="ps-col">
-        <div class="ps-section-title">基礎參數</div>
-        <div class="ps-row"><span>產品系列</span><span class="ps-val" id="ps-series-print">-</span></div>
-        <div class="ps-row"><span>像素間距</span><span class="ps-val" id="ps-pitch-print">-</span></div>
-        <div class="ps-row"><span>模組尺寸</span><span class="ps-val">320 × 160 mm</span></div>
-        <div class="ps-row"><span>牆壁尺寸</span><span class="ps-val"><span id="ps-wallw-print">-</span> × <span id="ps-wallh-print">-</span></span></div>
+        <div class="ps-section-title" data-zh="基礎參數" data-en="Basic Parameters">基礎參數</div>
+        <div class="ps-row"><span data-zh="產品系列" data-en="Series">產品系列</span><span class="ps-val" id="ps-series-print">-</span></div>
+        <div class="ps-row"><span data-zh="像素間距" data-en="Pixel Pitch">像素間距</span><span class="ps-val" id="ps-pitch-print">-</span></div>
+        <div class="ps-row"><span data-zh="模組尺寸" data-en="Module Size">模組尺寸</span><span class="ps-val">320 × 160 mm</span></div>
+        <div class="ps-row"><span data-zh="牆壁尺寸" data-en="Wall Size">牆壁尺寸</span><span class="ps-val"><span id="ps-wallw-print">-</span> × <span id="ps-wallh-print">-</span></span></div>
       </div>
       <div class="ps-col">
-        <div class="ps-section-title">工程與供電預留</div>
-        <div class="ps-row"><span>螢幕總像素</span><span class="ps-val" id="ps-totalpix-print">-</span></div>
-        <div class="ps-row"><span>建議控制盒</span><span class="ps-val" id="ps-ctrl-print">-</span></div>
-        <div class="ps-row"><span>最大功耗預估</span><span class="ps-val" id="ps-power-print">-</span></div>
-        <div class="ps-row"><span>最大電流需求</span><span class="ps-val"><span id="ps-amp-print">-</span> (<span id="ps-volt-print">-</span>)</span></div>
+        <div class="ps-section-title" data-zh="工程與供電預留" data-en="Engineering &amp; Power">工程與供電預留</div>
+        <div class="ps-row"><span data-zh="螢幕總像素" data-en="Total Pixels">螢幕總像素</span><span class="ps-val" id="ps-totalpix-print">-</span></div>
+        <div class="ps-row"><span data-zh="建議控制盒" data-en="Controller">建議控制盒</span><span class="ps-val" id="ps-ctrl-print">-</span></div>
+        <div class="ps-row"><span data-zh="最大功耗預估" data-en="Max Power (Est.)">最大功耗預估</span><span class="ps-val" id="ps-power-print">-</span></div>
+        <div class="ps-row"><span data-zh="最大電流需求" data-en="Max Current">最大電流需求</span><span class="ps-val"><span id="ps-amp-print">-</span> (<span id="ps-volt-print">-</span>)</span></div>
       </div>
     </div>
-    <div class="ps-section-title">配置計算結果</div>
+    <div class="ps-section-title" data-zh="配置計算結果" data-en="Configuration Results">配置計算結果</div>
     <div class="ps-results-grid">
-      <div class="ps-res-card accent"><div class="ps-rv" id="ps-res-mods">-</div><div class="ps-rl">模組配置</div></div>
-      <div class="ps-res-card accent"><div class="ps-rv" id="ps-res-total">-</div><div class="ps-rl">模組總數</div></div>
-      <div class="ps-res-card"><div class="ps-rv" id="ps-res-res">-</div><div class="ps-rl">畫面解析度</div></div>
-      <div class="ps-res-card"><div class="ps-rv" id="ps-res-size">-</div><div class="ps-rl">實際尺寸</div></div>
-      <div class="ps-res-card"><div class="ps-rv" id="ps-res-diag">-</div><div class="ps-rl">對角線</div></div>
-      <div class="ps-res-card accent" style="background:#f0fff4"><div class="ps-rv" id="ps-res-price" style="color:#10b981">-</div><div class="ps-rl">初步報價預估</div></div>
-      <div class="ps-res-card"><div class="ps-rv" id="ps-res-cables" style="color:#007aff">-</div><div class="ps-rl">建議網路線數</div></div>
+      <div class="ps-res-card accent"><div class="ps-rv" id="ps-res-mods">-</div><div class="ps-rl" data-zh="模組配置" data-en="Modules">模組配置</div></div>
+      <div class="ps-res-card accent"><div class="ps-rv" id="ps-res-total">-</div><div class="ps-rl" data-zh="模組總數" data-en="Total Modules">模組總數</div></div>
+      <div class="ps-res-card"><div class="ps-rv" id="ps-res-res">-</div><div class="ps-rl" data-zh="畫面解析度" data-en="Resolution">畫面解析度</div></div>
+      <div class="ps-res-card"><div class="ps-rv" id="ps-res-size">-</div><div class="ps-rl" data-zh="實際尺寸" data-en="Actual Size">實際尺寸</div></div>
+      <div class="ps-res-card"><div class="ps-rv" id="ps-res-diag">-</div><div class="ps-rl" data-zh="對角線" data-en="Diagonal">對角線</div></div>
+      <div class="ps-res-card accent" style="background:#f0fff4"><div class="ps-rv" id="ps-res-price" style="color:#10b981">-</div><div class="ps-rl" data-zh="初步報價預估" data-en="Estimated Price">初步報價預估</div></div>
+      <div class="ps-res-card"><div class="ps-rv" id="ps-res-cables" style="color:#007aff">-</div><div class="ps-rl" data-zh="建議網路線數" data-en="Recommended Cables">建議網路線數</div></div>
     </div>
     <div class="ps-footer">
-      <div>盛源精密工業股份有限公司 PERSONA<br>☎ 02-2290-0882 | 💬 LINE：@touchpersona</div>
-      <div style="text-align: right;">※ 本報表僅供初步規劃參考，實際報價與規格請以正式合約為準。</div>
+      <div><span data-zh="盛源精密工業股份有限公司 PERSONA" data-en="PERSONA">盛源精密工業股份有限公司 PERSONA</span><br>☎ 02-2290-0882 | 💬 LINE：@touchpersona</div>
+      <div style="text-align: right;" data-zh="※ 本報表僅供初步規劃參考，實際報價與規格請以正式合約為準。" data-en="※ For preliminary planning only. Final pricing and specifications are subject to the formal contract.">※ 本報表僅供初步規劃參考，實際報價與規格請以正式合約為準。</div>
     </div>
   </div>
 </div>
@@ -362,12 +362,12 @@ header {
 <div class="modal-overlay" id="contactModal">
   <div class="modal-content">
     <button class="modal-close" onclick="closeContact()">✕</button>
-    <div style="font-size:18px; font-weight:800; margin-bottom:15px">✉ 聯繫盛源 PERSONA</div>
-    <input type="text" class="form-input" id="c-name" placeholder="姓名 *">
-    <input type="tel" class="form-input" id="c-tel" placeholder="電話 *">
-    <textarea class="form-input" id="c-msg" placeholder="需求詳情..." style="height:100px;"></textarea>
-    <div id="contactSuccessMsg" style="display:none; color:var(--green); font-size:12px; font-weight:700; margin-bottom:10px; text-align:center;">✓ 需求已收到，專員將盡快與您聯繫！</div>
-    <button class="hdr-btn btn-primary" style="width:100%; justify-content:center; margin-top:10px" onclick="submitContact()">提交諮詢</button>
+    <div style="font-size:18px; font-weight:800; margin-bottom:15px" data-zh="✉ 聯繫盛源 PERSONA" data-en="✉ Contact PERSONA">✉ 聯繫盛源 PERSONA</div>
+    <input type="text" class="form-input" id="c-name" placeholder="姓名 *" data-ph-zh="姓名 *" data-ph-en="Name *">
+    <input type="tel" class="form-input" id="c-tel" placeholder="電話 *" data-ph-zh="電話 *" data-ph-en="Phone *">
+    <textarea class="form-input" id="c-msg" placeholder="需求詳情..." data-ph-zh="需求詳情..." data-ph-en="Your requirements..." style="height:100px;"></textarea>
+    <div id="contactSuccessMsg" style="display:none; color:var(--green); font-size:12px; font-weight:700; margin-bottom:10px; text-align:center;" data-zh="✓ 需求已收到，專員將盡快與您聯繫！" data-en="✓ Request received. We will contact you soon!">✓ 需求已收到，專員將盡快與您聯繫！</div>
+    <button class="hdr-btn btn-primary" style="width:100%; justify-content:center; margin-top:10px" onclick="submitContact()" data-zh="提交諮詢" data-en="Submit">提交諮詢</button>
   </div>
 </div>
 
@@ -492,6 +492,10 @@ function applyRatio(r, btn) {
   }
 }
 
+// 依目前語言選字：T(中文, 英文)
+function T(zh, en) { return state.lang === 'zh' ? zh : en; }
+function cableText(n) { return T(`${n} 條`, `${n} ${n === 1 ? 'cable' : 'cables'}`); }
+
 function update() {
   const s = DB[state.series], m = s.models[state.modelIdx];
   if(!m) return;
@@ -516,10 +520,10 @@ function update() {
   let recommendedCtrl = '';
   if (practicalCables > 8) {
     recommendedCtrl = matchedPort
-      ? `需 ${practicalCables} 埠 (建議${matchedPort}埠控制盒)`
-      : `需 ${practicalCables} 埠 (建議多台串接)`;
+      ? T(`需 ${practicalCables} 埠 (建議${matchedPort}埠控制盒)`, `${practicalCables} ports needed (${matchedPort}-port recommended)`)
+      : T(`需 ${practicalCables} 埠 (建議多台串接)`, `${practicalCables} ports needed (link multiple units)`);
   } else {
-    recommendedCtrl = `${matchedPort || practicalCables} 埠控制盒`;
+    recommendedCtrl = T(`${matchedPort || practicalCables} 埠控制盒`, `${matchedPort || practicalCables}-port controller`);
   }
 
   // 電力與功耗計算
@@ -527,13 +531,20 @@ function update() {
   const amp = (totalPower_W / state.volt).toFixed(1);
 
   // 報價計算（全部開放顯示）
-  let priceStr = "專案洽詢", unitPrice = "N/A";
+  let priceStr = T("專案洽詢", "Contact us"), unitPrice = "N/A";
   const r = m.price[state.priceType];
   if (r) {
     priceStr = r[0] === r[1]
       ? `${(totalMods * r[0] / 10000).toFixed(1)}萬`
       : `${(totalMods * r[0] / 10000).toFixed(1)}~${(totalMods * r[1] / 10000).toFixed(1)}萬`;
     unitPrice = r[0] === r[1] ? `${r[0]}元` : `${r[0]}~${r[1]}元`;
+    if (state.lang === 'en') {
+      // 英文沒有「萬」，改顯示完整金額（同樣取到千元）
+      const full = p => (Math.round(Number((totalMods * p / 10000).toFixed(1)) * 10) * 1000).toLocaleString('en-US');
+      const unit = p => p.toLocaleString('en-US');
+      priceStr = r[0] === r[1] ? `NT$${full(r[0])}` : `NT$${full(r[0])}~${full(r[1])}`;
+      unitPrice = r[0] === r[1] ? `NT$${unit(r[0])}` : `NT$${unit(r[0])}~${unit(r[1])}`;
+    }
   }
 
   updateText('res-modules', `${nW}×${nH}`);
@@ -542,13 +553,13 @@ function update() {
   updateText('res-size', `${actW.toFixed(2)}×${actH.toFixed(2)}m`);
   updateText('res-diag', (Math.sqrt(actW**2 + actH**2)/0.0254).toFixed(0) + '"');
   updateText('res-price', priceStr);
-  updateText('res-cables', `${practicalCables} 條`);
+  updateText('res-cables', cableText(practicalCables));
 
-  updateText('sp-totalPixels', `${totalPixels.toLocaleString()} 點`);
+  updateText('sp-totalPixels', `${totalPixels.toLocaleString()} ${T('點', 'px')}`);
   updateText('sp-unitPrice', unitPrice);
   updateText('sp-power', `${totalPower_W.toLocaleString()} W`);
   updateText('sp-amp', `${amp} A (${state.volt}V)`);
-  updateText('sp-cables', `${practicalCables} 條`);
+  updateText('sp-cables', cableText(practicalCables));
   updateText('sp-ctrl', recommendedCtrl);
   updateText('infoBox', s.info[state.lang]);
 
@@ -605,6 +616,11 @@ function changeLang(l, btn) {
     const txt = el.getAttribute(l === 'zh' ? 'data-zh' : 'data-en');
     if (txt) el.innerText = txt;
   });
+  document.querySelectorAll('[data-ph-zh]').forEach(el => {
+    el.placeholder = el.getAttribute(l === 'zh' ? 'data-ph-zh' : 'data-ph-en');
+  });
+  document.documentElement.lang = T('zh-TW', 'en');
+  document.title = T('LED 電視牆配置計算器 Pro | 盛源 PERSONA', 'LED Video Wall Calculator Pro | PERSONA');
   update();
 }
 
@@ -641,19 +657,19 @@ function submitContact() {
 function exportPDF() {
   const d = lastCalc;
   if(!d.s) return;
-  updateText('ps-date', `報告日期：${new Date().toLocaleDateString()}`);
-  updateText('ps-series-print', d.s.name.zh);
+  updateText('ps-date', T(`報告日期：${new Date().toLocaleDateString()}`, `Report date: ${new Date().toLocaleDateString('en-US')}`));
+  updateText('ps-series-print', d.s.name[state.lang]);
   updateText('ps-pitch-print', `${d.m.pitch} mm`);
   updateText('ps-totalpix-print', `${d.totalPixels.toLocaleString()} px`);
   updateText('ps-power-print', `${d.totalPower_W.toLocaleString()} W`);
   updateText('ps-amp-print', `${d.amp} A`);
-  updateText('ps-cables-print', `${d.cables} 條`);
+  updateText('ps-cables-print', cableText(d.cables));
   updateText('ps-ctrl-print', d.recommendedCtrl);
   updateText('ps-volt-print', `${d.volt} V`);
   updateText('ps-wallw-print', `${d.wallW} m`);
   updateText('ps-wallh-print', `${d.wallH} m`);
   updateText('ps-res-mods', `${d.nW} × ${d.nH}`);
-  updateText('ps-res-total', `${d.totalMods} 片`);
+  updateText('ps-res-total', `${d.totalMods} ${T('片', 'pcs')}`);
   updateText('ps-res-res', `${d.resW.toLocaleString()} × ${d.resH.toLocaleString()} px`);
   updateText('ps-res-size', `${d.actW.toFixed(2)} × ${d.actH.toFixed(2)} m`);
   updateText('ps-res-diag', `${(Math.sqrt(d.actW**2 + d.actH**2)/0.0254).toFixed(0)}"`);
